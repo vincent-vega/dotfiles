@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# shellcheck shell=bash
 #
 # colorcodes - print every terminal colour next to the code that produces it.
 #
@@ -14,8 +14,9 @@ colorcodes() {
     local n fg name x
     local names=(black red green yellow blue magenta cyan white)
 
+    # shellcheck disable=SC2016
     printf '%s\n' \
-        'Escape character: \e = \033 = \x1b       reset everything: \e[0m' \
+        'Escape character:\e = \033 = \x1b       reset everything: \e[0m' \
         "Use with: printf '\\e[31mred\\e[0m\\n'   echo -e '\\e[31mred\\e[0m'   \$'\\e[31m'" \
         'Combine codes with ";": \e[1;31;44m = bold, red text, blue background' \
         'In PS1 wrap codes in \[ \] so bash can measure the prompt' \
@@ -62,6 +63,7 @@ colorcodes() {
     # on-code off-code name tput-capability
     for x in '1 22 bold bold' '2 22 dim dim' '3 23 italic sitm' '4 24 underline smul' \
              '5 25 blink blink' '7 27 reverse rev' '8 28 hidden invis' '9 29 strikethrough smxx'; do
+        # shellcheck disable=SC2086
         set -- $x
         printf '\e[%dm%s\e[0m  %-14s %-7s %-8s tput %s\n' \
             "$1" sample "$3" "\\e[$1m" "\\e[$2m" "$4"

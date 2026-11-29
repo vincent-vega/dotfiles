@@ -252,6 +252,8 @@ if has('autocmd')
     autocmd BufNewFile,BufRead *.tag set syntax=jsp
     autocmd BufNewFile,BufRead *.har set syntax=json
     autocmd BufNewFile,BufRead *.md setlocal wrap spell
+    " Sourced bash files with no shebang or extension; setfiletype leaves already detected ones (inputrc) alone
+    autocmd BufNewFile,BufRead */dotfiles/bash/* let b:is_bash = 1 | setfiletype sh
     autocmd filetype tex,text setlocal spell
     autocmd filetype xsd,xsl,xslt,xml setlocal softtabstop=2 tabstop=2 shiftwidth=2
     autocmd filetype html,htmldjango setlocal softtabstop=2 tabstop=2 shiftwidth=2

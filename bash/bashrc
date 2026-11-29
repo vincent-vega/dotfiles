@@ -16,8 +16,9 @@ if ! command -v __git_ps1 &>/dev/null; then
     if [ -s /opt/local/share/git/git-prompt.sh ]; then
         # MacPorts
         source /opt/local/share/git/git-prompt.sh
-    elif [ -s "/usr/share/git/completion/git-prompt.sh" ]; then
-        source "/usr/share/git/completion/git-prompt.sh"
+    elif [ -s /usr/share/git/completion/git-prompt.sh ]; then
+        # Arch
+        source /usr/share/git/completion/git-prompt.sh
     elif [ -s /usr/lib/git-core/git-sh-prompt ]; then
         # Debian/Ubuntu
         source /usr/lib/git-core/git-sh-prompt
@@ -42,13 +43,15 @@ PS1="${BGrey27}"'['"${DodgerBlue1}"'\u'"${BGrey27}"']'"${White}"'@\
 # and an unset LANG makes bash 5.3 warn "setlocale: LC_COLLATE: cannot change locale ()" three times
 # enable bash completion in interactive shells
 if ! shopt -oq posix; then
-    if [ -s /usr/share/bash-completion/bash_completion ]; then
-        source /usr/share/bash-completion/bash_completion
-    elif [ -s /etc/bash_completion ]; then
-        source /etc/bash_completion
-    elif [ -r /opt/local/etc/profile.d/bash_completion.sh ]; then
+    if [ -s /opt/local/etc/profile.d/bash_completion.sh ]; then
         # MacPorts
         source /opt/local/etc/profile.d/bash_completion.sh
+    elif [ -s /usr/share/bash-completion/bash_completion ]; then
+        # Linux
+        source /usr/share/bash-completion/bash_completion
+    elif [ -s /etc/bash_completion ]; then
+        # Linux, legacy location: keep after the one above
+        source /etc/bash_completion
     fi
 fi
 

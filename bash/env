@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# shellcheck shell=bash
 # shellcheck disable=SC2154,SC1091
 
 export LANG='en_US.UTF-8'
@@ -111,13 +111,22 @@ export SVN_EDITOR="$VISUAL"
 export GIT_EDITOR="$VISUAL"
 
 export FZF_DEFAULT_OPTS='--layout=reverse --border --multi'
-# /opt/local/{bin,sbin} come from bash_profile; gnutar via alias (MacPorts gnubin also contains GNU find)
-# findutils gnubin deliberately NOT on PATH: GNU find on PATH breaks source builds; interactive use gets it via aliases
-[[ ":$PATH:" != *":$HOME/.local/bin:"* ]] && export PATH="$HOME/.local/bin:$PATH"
-# MacPorts ImageMagick7 keeps its CLI out of /opt/local/bin so it can coexist with ImageMagick 6
-[ -d /opt/local/lib/ImageMagick7/bin ] && export PATH="/opt/local/lib/ImageMagick7/bin:$PATH"
 
 export PYGMENTIZE_STYLE=dracula
 if [ -n "$RANGER_LEVEL" ]; then
     export PS1="${BGrey27}[${SkyBlue2}ranger${BGrey27}]$PS1"
 fi
+
+[[ -s "$HOME/.secrets" ]] && source "$HOME/.secrets"
+
+# {{{ PATH and other search paths
+
+# Sourced by every interactive shell (tmux, nested bash, Linux terminals), which inherit the parent's PATH and
+# skip bash_profile's dedupe: the ":$PATH:" guards stop entries being added twice.
+# Elsewhere: MacPorts in bash_profile, SDKMAN in bashrc. findutils gnubin stays off PATH (breaks source builds).
+[[ ":$PATH:" != *":$HOME/.local/bin:"* ]] && export PATH="$HOME/.local/bin:$PATH"
+# MacPorts ImageMagick7 keeps its CLI out of /opt/local/bin so it can coexist with ImageMagick 6
+[[ -d /opt/local/lib/ImageMagick7/bin && ":$PATH:" != *":/opt/local/lib/ImageMagick7/bin:"* ]] &&
+    export PATH="/opt/local/lib/ImageMagick7/bin:$PATH"
+
+# }}}

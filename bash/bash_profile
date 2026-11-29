@@ -1,9 +1,9 @@
-#!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck shell=bash
 
 # MacPorts
 [ -x /opt/local/bin/port ] && export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 
+# shellcheck disable=SC1091
 [[ -s "$HOME/.bashrc" ]] && source "$HOME/.bashrc"
 
 # Dedupe PATH: nested logins re-add everything

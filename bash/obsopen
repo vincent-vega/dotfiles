@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# shellcheck shell=bash
 #
 # obsopen - symlink an external file into your Obsidian vault root and open it.
 #
