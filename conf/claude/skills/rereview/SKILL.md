@@ -77,14 +77,18 @@ to create the review.
 Before adding any inline comment, confirm its `path` + `line` is part of the PR
 diff (RIGHT side). Move comments on lines outside the diff into the summary body
 instead.
+The summary body is NOT sent to GitHub (it does not show up when I submit the
+review): create the review with inline comments only and print the body in the
+terminal in step 7.
 First check that I have no existing pending review on this PR: list the reviews
 (A: `get_reviews`; B: `gh api repos/OWNER/REPO/pulls/PR/reviews`) and look for
 one by me with `state == "PENDING"`. If there is one, stop and tell me.
-- A: `pull_request_review_write` with method `create`, `body` = summary, and
+- A: `pull_request_review_write` with method `create`, NO `body` and
   NO `event`. Then add one comment at a time with `add_comment_to_pending_review`
   (`path`, `line`, `side: "RIGHT"`, `subjectType: "LINE"`, `body`).
-- B: write JSON to a temp file with `body`, `commit_id` (PR head) and
-  `comments` [{path, line, side: "RIGHT", body}], NO `event` field, then
+- B: write JSON to a temp file with `commit_id` (PR head) and
+  `comments` [{path, line, side: "RIGHT", body}], NO `body` and NO `event`
+  field, then
   `gh api repos/OWNER/REPO/pulls/PR/reviews --method POST --input <file>`.
 
 FORBIDDEN in this skill: `submit_pending`, `create_and_submit_pull_request_review`,
@@ -93,5 +97,7 @@ any `event` value, or `gh pr review`. The review must stay PENDING.
 ## 7. Verify and clean up
 - Read back the pending review's comments and confirm the count matches what you
   intended to post. Report any that are missing.
+- Print the summary body in a fenced markdown code block, ready to copy, so I
+  can paste it into the review when I submit it.
 - Give me the PR link so I can look over the draft and submit it myself.
 - `git -C REPO_DIR worktree remove WT && git -C REPO_DIR branch -D pr-PR`
